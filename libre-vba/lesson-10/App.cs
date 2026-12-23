@@ -25,4 +25,4 @@ public class CertificateForm : Form {
     }
     [STAThread] static void Main() { Application.EnableVisualStyles(); Application.Run(new CertificateForm()); }
 }
-// Build trigger: 2026-12-23T16:19:46.663Z
+// Build trigger: 2026-12-23T16:20:20.307Z
