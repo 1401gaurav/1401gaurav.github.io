@@ -41,8 +41,13 @@ End Sub</code></pre>
       .then(function(r){ return r.ok ? r.json() : []; })
       .then(function(list){
         var btn = document.getElementById("exeReleaseBtn");
+        var lessonTag = "v7.0";
+        var lessonNameRe = new RegExp("Lesson\\s+7\\b", "i");
         for (var i = 0; i < list.length; i++) {
-          var assets = list[i].assets || [];
+          var rel = list[i];
+          var tagMatch = (rel.tag_name || "") === lessonTag || lessonNameRe.test(rel.name || "");
+          if (!tagMatch) continue;
+          var assets = rel.assets || [];
           for (var j = 0; j < assets.length; j++) {
             if (/\.exe$/i.test(assets[j].name || "")) {
               btn.href = assets[j].browser_download_url;
